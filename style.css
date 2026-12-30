@@ -30,14 +30,12 @@
   color-scheme: light;
   --bg: #fff;
   --fg: #16161d;
-  --dus: #5d5d69;
   --strek: rgba(22, 22, 29, .28);
 }
 :root[data-modus="mork"] {
   color-scheme: dark;
   --bg: #121217;
   --fg: #f3f2f5;
-  --dus: #a9a8b4;
   --strek: rgba(243, 242, 245, .32);
 }
 @media (prefers-color-scheme: dark) {
@@ -45,7 +43,6 @@
     color-scheme: dark;
     --bg: #121217;
     --fg: #f3f2f5;
-    --dus: #a9a8b4;
     --strek: rgba(243, 242, 245, .32);
   }
 }
@@ -79,7 +76,7 @@ h2 {
   line-height: 1.1;
 }
 h3 {
-  margin: 0 0 12px;
+  margin: 0;
   font-size: 26px;
   line-height: 1.2;
 }
@@ -146,68 +143,32 @@ a.antall:not(:hover) {
 .ferdigheter {
   padding: 120px 0;
 }
-.dus {
-  margin: 12px 0 28px;
-  color: var(--dus);
+.ferdigheter h2 {
+  margin-bottom: 28px;
 }
-.boks {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 1px;
-  border: 1px solid var(--strek);
-  border-radius: 16px;
-  overflow: hidden;
-  background: var(--strek) padding-box;
+.ferdigheter .to {
+  align-items: baseline;
+  padding: 24px 0;
+  border-top: 1px solid var(--strek);
 }
-.boks > div {
-  padding: 32px 36px 36px;
-  background: var(--bg);
+.ferdigheter .to:last-child {
+  border-bottom: 1px solid var(--strek);
 }
-.boks p {
+.ferdigheter p {
   margin: 0;
 }
-.fjes {
-  white-space: nowrap;
+.kontakt {
+  padding-bottom: 140px;
 }
-.fot {
-  padding: 120px 0 112px;
-  text-align: center;
-}
-.fot p {
-  margin-bottom: 8px;
-  color: var(--dus);
-}
-.fot .mail {
-  font-size: 20px;
+.mail {
+  font-size: 22px;
   letter-spacing: 0;
-}
-/* For latex-logoen */
-/* Takket være Sinan Ünür i dette svaret på StackOverflow: https://stackoverflow.com/questions/8160514/is-there-css-for-typesetting-the-latex-logo-in-html */
-.latex {
-  font-family: 'Times New Roman', Times, serif;
-  white-space: nowrap;
-}
-.latex sub, .latex sup {
-  line-height: 0;
-  text-transform: uppercase;
-}
-.latex sub {
-  font-size: 1em;
-  vertical-align: -.5ex;
-  margin-left: -.1667em;
-  margin-right: -.125em;
-}
-.latex sup {
-  font-size: .85em;
-  vertical-align: .15em;
-  margin-left: -.36em;
-  margin-right: -.15em;
 }
 @media (max-width: 700px) {
   h1 {
     padding: 52px 0 72px;
   }
-  .to, .boks {
+  .to {
     grid-template-columns: minmax(0, 1fr);
   }
   .tekst {
@@ -216,14 +177,12 @@ a.antall:not(:hover) {
   .ferdigheter {
     padding: 80px 0;
   }
-  .boks {
-    border-radius: 12px;
+  .ferdigheter .to {
+    gap: 6px;
+    padding: 20px 0;
   }
-  .boks > div {
-    padding: 22px 20px 26px;
-  }
-  .fot {
-    padding: 80px 0;
+  .kontakt {
+    padding-bottom: 80px;
   }
 }
 @media (prefers-reduced-motion: reduce) {
