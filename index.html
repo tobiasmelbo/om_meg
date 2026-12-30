@@ -1,64 +1,72 @@
 <!DOCTYPE html>
+<html lang="nb">
 <head>
-    <title>Om meg</title>
-    <link rel="stylesheet" href="style.css">
-    <script src="jquery-3.7.1.min.js"></script>
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Om meg · Tobias Melbø</title>
+<meta name="description" content="Om Tobias Melbø, realfagslektor.">
+<meta name="color-scheme" content="light dark">
+<link rel="preload" href="fonts/hedvig-letters-serif-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script>
+// Settes før siden tegnes, så den ikke blinker i feil modus. Valget deles med forsiden.
+try { const m = localStorage.getItem('forside-modus'); if (m) document.documentElement.dataset.modus = m; } catch {}
+</script>
+<script src="script.js" defer></script>
 </head>
 <body>
-    <button class="toggle-button" id="toggle-button" title="Lys/mørk modus">◐</button>
-
-    <div class="section">
-        <h1>OM~MEG</h1>
-
-        <p>Hei! Jeg heter Tobias.</p>
-            
-        <p>Jeg er utdannet som lektor med master i matematikkdidaktikk fra UiO med fysikk som sekundærfag. Jeg har også et årsstudium med informasjonsteknologi og flere enkeltemner i fagområdet.</p>
-
-        <p>Jeg er 27 år og har jobbet som VGS-lærer i 6 år (!). På fritiden er jeg en ivrig gamer og koder. En fun-fact om meg er at jeg har rundet <a href="https://raw.githubusercontent.com/tobiasmelbo/om_meg/main/list.csv" style="text-decoration: none;" id="antall_spill">490</a> spill.</p>
-    </div>
-
-    <div class="section">
-        <h1>FERDIGHETER</h1>
-        <p>Jeg kan litt av hvert.</p>
-        <div class="skills-section">
-            <div class="skill-card">
-                <h2>Python 🐍</h2>
-                <p>Jeg er dyktig i Python og har skrevet en <a href="https://tobiasmelbo.github.io/onlinebok/start.html">bok (lenke)</a> og en <a href="https://www.xn--lrpython-j0a.no/">læringsapp (lenke)</a> om det.</p>
-            </div>
-            <div class="skill-card">
-                <h2>Undervisning 🧑‍🏫</h2>
-                <p>Som lærer er jeg dyktig på undervisning og formidling.</p>
-            </div>
-            <div class="skill-card">
-                <h2>Matematikk ♾️</h2>
-                <p>Jeg er mattenerd, skriver flytende <span class="latex">L<sup>a</sup>T<sub>e</sub>X</span> og kan animere matematikk i <b>Manim</b>.</p>
-            </div>
-            <div class="skill-card">
-                <h2>Video 🎞️</h2>
-                <p>Sjekk ut kanalen min på <a href="https://www.youtube.com/@tobiasmelbo">YouTube</a>! Jeg kan produsere, presentere og redigere video.</p>
-            </div>
-            <div class="skill-card">
-                <h2>Kunstig intelligens 🧠</h2>
-                <p>Jeg bruker kunstig intelligens aktivt og forsvarlig. KI-generert innhold er tydelig markert.</p>
-            </div>
-            <div class="skill-card">
-                <h2>Algoritmer 🧩</h2>
-                <p>Jeg har løst <b>73</b> oppgaver på <a href="https://projecteuler.net/">Project Euler</a> og <b id="leet_total">39</b> oppgaver på <a href="https://leetcode.com/problemset/">LeetCode</a>.</p>
-            </div>
-        </div>
-    </div>
-
-    <div class="section">
-        <h1>MÅL</h1>
-
-        <p>Jeg har et ønske om å bruke ferdighetene mine på noe mer profesjonelt. Ta kontakt om du vet om noe kult jeg kan hjelpe med (◔◡◔)</p>
-
-    </div>
-
-    <footer>
-        <p>Laget av Tobias Melbø. Kontakt meg på <a href="mailto:melbotobias@gmail.com">melbotobias@gmail.com💌</a></p>
-    </footer>
-    <script src="script.js"></script>
+<header class="inn">
+<div class="topp"><button type="button" class="tema" id="tema" aria-label="Bytt mellom lys og mørk modus" title="Bytt mellom lys og mørk modus"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.6"></circle><path d="M12 3.8a8.2 8.2 0 0 1 0 16.4z" fill="currentColor"></path></svg></button></div>
+<h1>Om meg</h1>
+</header>
+<main class="inn">
+<section class="to">
+<h2>Hei! Jeg heter Tobias.</h2>
+<div class="tekst">
+<p>Jeg er utdannet som lektor med master i matematikkdidaktikk fra UiO med fysikk som sekundærfag. Jeg har også et årsstudium med informasjonsteknologi og flere enkeltemner i fagområdet.</p>
+<p>Jeg er 28 år og har jobbet som VGS-lærer i 6 år (!). På fritiden er jeg en ivrig gamer og koder. En fun-fact om meg er at jeg har rundet <a class="antall" id="antall_spill" href="https://raw.githubusercontent.com/tobiasmelbo/om_meg/main/list.csv">520</a> spill.</p>
+</div>
+</section>
+<section class="ferdigheter">
+<h2>Ferdigheter</h2>
+<p class="dus">Jeg kan litt av hvert.</p>
+<div class="boks">
+<div>
+<h3>Python</h3>
+<p>Jeg er dyktig i Python og har skrevet en <a href="https://tobiasmelbo.github.io/onlinebok/start.html">bok</a> og en <a href="https://www.xn--lrpython-j0a.no/">læringsapp</a> om det.</p>
+</div>
+<div>
+<h3>Undervisning</h3>
+<p>Som lærer er jeg dyktig på undervisning og formidling.</p>
+</div>
+<div>
+<h3>Matematikk</h3>
+<p>Jeg er mattenerd, skriver flytende <span class="latex" role="img" aria-label="LaTeX">L<sup>a</sup>T<sub>e</sub>X</span> og kan animere matematikk i Manim.</p>
+</div>
+<div>
+<h3>Video</h3>
+<p>Sjekk ut kanalen min på <a href="https://www.youtube.com/@tobiasmelbo">YouTube</a>! Jeg kan produsere, presentere og redigere video.</p>
+</div>
+<div>
+<h3>Kunstig intelligens</h3>
+<p>Jeg bruker kunstig intelligens aktivt og forsvarlig. KI-generert innhold er tydelig markert.</p>
+</div>
+<div>
+<h3>Algoritmer</h3>
+<p>Jeg har løst 73 oppgaver på <a href="https://projecteuler.net/">Project Euler</a> og <span class="antall" id="leet_total">39</span> oppgaver på <a href="https://leetcode.com/problemset/">LeetCode</a>.</p>
+</div>
+</div>
+</section>
+<section class="to">
+<h2>Mål</h2>
+<div class="tekst">
+<p>Jeg har et ønske om å bruke ferdighetene mine på noe mer profesjonelt. Ta kontakt om du vet om noe kult jeg kan hjelpe med <span class="fjes">(◔◡◔)</span></p>
+</div>
+</section>
+</main>
+<footer class="inn fot">
+<p>Laget av Tobias Melbø. Kontakt meg på</p>
+<a class="mail" href="mailto:melbotobias@gmail.com">melbotobias@gmail.com</a>
+</footer>
 </body>
-
+</html>

@@ -1,59 +1,46 @@
-$(document).ready(function() {
-    // Setter opp lys/mørk modus fra enhetsinnstillinger
-    if (window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches) {
-        $("body").addClass("light-mode")
-    }
+const el = (id) => document.getElementById(id);
 
-    // Henter lengden av spillfilen fra https://github.com/tobiasmelbo/om_meg/raw/main/list.csv
-    $.ajax({
-        url: "https://raw.githubusercontent.com/tobiasmelbo/om_meg/main/list.csv",
-        dataType: "text",
-        success: function(data){
-            incrementer($("#antall_spill").text(), "#antall_spill", data.split("\n").length - 1)
-        },
-        error: function(){
-            console.log("Feil ved henting av spilldata.")
-        }
-    })
+// Lys og mørk modus. Følger enheten til den besøkende velger selv.
+const morkEnhet = matchMedia('(prefers-color-scheme: dark)');
+const erMork = () => (document.documentElement.dataset.modus || (morkEnhet.matches ? 'mork' : 'lys')) === 'mork';
 
-    // Henter oppgaver løst fra leetcode
-    $.ajax({
-        url: "https://leetcode-stats-api.herokuapp.com/tobiasmelbo",
-        dataType: "text",
-        success: function(data){
-            data = JSON.parse(data)
-            console.log(data)
-            incrementer(parseInt($("#leet_total").text()),"#leet_total", data["totalSolved"])
-
-            /*
-            incrementer(parseInt($("#leet_easy").text()), "#leet_easy", data["easySolved"])
-
-            incrementer(parseInt($("#leet_medium").text()), "#leet_medium", data["mediumSolved"])
-
-            incrementer(parseInt($("#leet_hard").text()), "#leet_hard", data["hardSolved"])
-            */
-
-        },
-        error: function(){
-            console.log("Feil ved henting av LeetCode-data.")
-        }
-    })
-})
-
-function incrementer(value, div_name, target_value) {
-    // Tar navnet til en div som holder et tall og en verdi. Verdien til div inkrementeres så helt til den når target_value med en liten delay.
-
-    value++
-    if (value < target_value) {
-        $(div_name).text(value + 1)
-        setTimeout(incrementer, 100*value/target_value, value, div_name, target_value)
-    } else if (value === target_value) {
-        $(div_name).text(value)
-    }
+function visModusnavn() {
+  const navn = erMork() ? 'Bytt til lys modus' : 'Bytt til mørk modus';
+  el('tema').title = navn;
+  el('tema').setAttribute('aria-label', navn);
 }
 
-function toggle_theme() {
-    $('body').toggleClass('light-mode')
+el('tema').addEventListener('click', () => {
+  const modus = erMork() ? 'lys' : 'mork';
+  document.documentElement.dataset.modus = modus;
+  try { localStorage.setItem('forside-modus', modus); } catch {}
+  visModusnavn();
+});
+morkEnhet.addEventListener('change', visModusnavn);
+visModusnavn();
+
+// Teller opp til mål, saktere og saktere. Tallet i HTML-en står hvis hentingen feiler.
+function tellOpp(id, fra, mal) {
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) fra = mal;
+  el(id).textContent = Math.min(fra, mal);
+  if (fra < mal) setTimeout(tellOpp, 100 * fra / mal, id, fra + 1, mal);
 }
 
-$("#toggle-button").click(toggle_theme)
+// Antall spill er antall linjer i list.csv, uten overskriften.
+async function hentSpill() {
+  const svar = await fetch(el('antall_spill').href);
+  if (!svar.ok) throw new Error(`list.csv svarte ${svar.status}`);
+  const antall = (await svar.text()).split('\n').filter((l) => l.trim()).length - 1;
+  tellOpp('antall_spill', Math.max(0, antall - 30), antall);
+}
+
+// Antall løste oppgaver på LeetCode
+async function hentLeetCode() {
+  const svar = await fetch('https://leetcode-stats-api.herokuapp.com/tobiasmelbo');
+  if (!svar.ok) throw new Error(`LeetCode svarte ${svar.status}`);
+  const { totalSolved } = await svar.json();
+  if (totalSolved > 0) tellOpp('leet_total', Number(el('leet_total').textContent), totalSolved);
+}
+
+hentSpill().catch((feil) => console.log('Feil ved henting av spilldata.', feil));
+hentLeetCode().catch((feil) => console.log('Feil ved henting av LeetCode-data.', feil));
